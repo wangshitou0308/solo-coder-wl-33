@@ -37,6 +37,12 @@ interface AppState {
   getThreatsBySiteId: (id: string) => ThreatRecord[];
   acknowledgeAlert: (alertId: string, user: string) => void;
   resolveAlert: (alertId: string, user: string, resolution: string) => void;
+  addSite: (site: Omit<Site, 'id' | 'code' | 'createdAt' | 'status'>) => Site;
+  updateSite: (id: string, data: Partial<Site>) => void;
+  addMission: (mission: Omit<DiveMission, 'id' | 'code' | 'createdAt' | 'status'>) => DiveMission;
+  updateMission: (id: string, data: Partial<DiveMission>) => void;
+  addArtifact: (artifact: Omit<Artifact, 'id' | 'code' | 'createdAt' | 'status'>) => Artifact;
+  updateArtifact: (id: string, data: Partial<Artifact>) => void;
   getStats: () => {
     totalSites: number;
     totalArtifacts: number;
